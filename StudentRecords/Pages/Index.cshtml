@@ -4,8 +4,38 @@
     ViewData["Title"] = "Головна";
 }
 
-<div class="text-center">
-    <h1 class="display-5">Облік студентів групи</h1>
-    <p>Ведення списків академічних груп і студентів коледжу.</p>
-    <a class="btn btn-primary" asp-page="/Students/Index">Перейти до списку студентів</a>
+<section class="hero mb-4 mt-3">
+    <h1 class="display-5 fw-bold">Облік студентів групи</h1>
+    <p class="lead col-lg-8">Списки академічних груп і студентів коледжу: контактні дані, успішність, стипендія — в одному місці.</p>
+    <a class="btn btn-warning btn-lg" asp-page="/Students/Index">До списку студентів</a>
+</section>
+
+<div class="row row-cols-1 row-cols-md-3 g-3">
+    <div class="col">
+        <div class="card h-100">
+            <div class="card-body">
+                <h2 class="h5 card-title">👩‍🎓 Студенти</h2>
+                <p class="card-text">Таблиця і картки студентів, деталі, додавання та редагування записів.</p>
+                <a asp-page="/Students/Index" class="stretched-link">Перейти</a>
+            </div>
+        </div>
+    </div>
+    <div class="col">
+        <div class="card h-100">
+            <div class="card-body">
+                <h2 class="h5 card-title">🏫 Групи</h2>
+                <p class="card-text">Довідник академічних груп: шифр, спеціальність, курс, куратор.</p>
+                <a asp-page="/Groups/Index" class="stretched-link">Перейти</a>
+            </div>
+        </div>
+    </div>
+    <div class="col">
+        <div class="card h-100">
+            <div class="card-body">
+                <h2 class="h5 card-title">ℹ️ Про нас</h2>
+                <p class="card-text">Призначення ресурсу та контакти навчального відділу.</p>
+                <a asp-page="/About" class="stretched-link">Перейти</a>
+            </div>
+        </div>
+    </div>
 </div>

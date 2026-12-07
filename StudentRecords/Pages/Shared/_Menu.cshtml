@@ -1,0 +1,28 @@
+@{
+    // Шлях поточної сторінки, наприклад "/Students/Index" або "/About"
+    string current = ViewContext.RouteData.Values["page"]?.ToString() ?? "";
+
+    // Пункт активний, якщо шлях сторінки збігається з шаблоном (точно або за початком — для розділів)
+    string Active(string path, bool section = false) =>
+        (section ? current.StartsWith(path, StringComparison.OrdinalIgnoreCase)
+                 : string.Equals(current, path, StringComparison.OrdinalIgnoreCase)) ? "active" : "";
+}
+<nav class="navbar navbar-expand-sm navbar-dark bg-primary shadow-sm">
+    <div class="container">
+        <a class="navbar-brand fw-bold" asp-page="/Index">🎓 Облік студентів</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#mainMenu" aria-controls="mainMenu"
+                aria-expanded="false" aria-label="Меню">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainMenu">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item"><a class="nav-link @Active("/Index")" asp-page="/Index">Головна</a></li>
+                <li class="nav-item"><a class="nav-link @Active("/Students/", true)" asp-page="/Students/Index">Студенти</a></li>
+                <li class="nav-item"><a class="nav-link @Active("/Groups/", true)" asp-page="/Groups/Index">Групи</a></li>
+                <li class="nav-item"><a class="nav-link @Active("/About")" asp-page="/About">Про нас</a></li>
+                <li class="nav-item"><a class="nav-link @Active("/Contacts")" asp-page="/Contacts">Контакти</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>

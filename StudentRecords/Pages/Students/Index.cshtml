@@ -2,6 +2,89 @@
 @model StudentRecords.Pages.Students.IndexModel
 @{
     ViewData["Title"] = "Студенти";
+    string view = Request.Query["view"] == "cards" ? "cards" : "table";
 }
-<h1>@ViewData["Title"]</h1>
-<p>Тут буде список студентів (день 3).</p>
+
+@section Header {
+    <div class="page-band">
+        <div class="container">
+            <h1 class="h3 mb-1 text-white">Студенти</h1>
+            <p class="lead">Контактні дані, успішність і стипендія студентів усіх груп</p>
+        </div>
+    </div>
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <h2 class="h4 mb-0">Список студентів (@Model.Students.Count)</h2>
+    <div class="btn-group" role="group" aria-label="Подання списку">
+        <a class="btn btn-outline-secondary @(view == "table" ? "active" : "")" asp-route-view="table">Таблиця</a>
+        <a class="btn btn-outline-secondary @(view == "cards" ? "active" : "")" asp-route-view="cards">Картки</a>
+    </div>
+</div>
+
+@if (Model.Students.Count == 0)
+{
+    <div class="alert alert-info">Записів немає.</div>
+}
+else if (view == "cards")
+{
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3">
+        @foreach (var s in Model.Students)
+        {
+            <div class="col"><partial name="_StudentCard" model="s" /></div>
+        }
+    </div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-striped table-hover align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>#</th>
+                    <th>ПІБ</th>
+                    <th>Група</th>
+                    <th>Дата народження</th>
+                    <th>Email</th>
+                    <th class="text-end">Бал</th>
+                    <th class="text-end">Стипендія, грн</th>
+                </tr>
+            </thead>
+            <tbody>
+            @foreach (var s in Model.Students)
+            {
+                <tr class="@(s.IsExcellent ? "table-success" : !s.IsActive ? "table-secondary" : "")">
+                    <td>@s.Id</td>
+                    <td>
+                        @s.FullName
+                        @if (s.IsExcellent)
+                        {
+                            <span class="badge bg-success ms-1">Відмінник</span>
+                        }
+                        @if (!s.IsActive)
+                        {
+                            <span class="badge bg-secondary ms-1">Відраховано</span>
+                        }
+                    </td>
+                    <td>@s.GroupName</td>
+                    <td>@s.BirthDate.ToString("dd.MM.yyyy")</td>
+                    <td><a href="mailto:@s.Email">@s.Email</a></td>
+                    <td class="text-end">@s.AverageGrade.ToString("F1")</td>
+                    <td class="text-end">@s.Scholarship.ToString("N2")</td>
+                </tr>
+            }
+            </tbody>
+            <tfoot class="table-light fw-semibold">
+                <tr>
+                    <td colspan="5">
+                        Усього: @Model.Students.Count,
+                        відмінників: @Model.Students.Count(s => s.IsExcellent)
+                    </td>
+                    <td class="text-end">@Model.Students.Average(s => s.AverageGrade).ToString("F2")</td>
+                    <td class="text-end">@Model.Students.Sum(s => s.Scholarship).ToString("N2")</td>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+    <p class="small text-muted">Підсумковий рядок: середній бал по списку та загальна сума стипендій (LINQ <code>Average</code>, <code>Sum</code>).</p>
+}

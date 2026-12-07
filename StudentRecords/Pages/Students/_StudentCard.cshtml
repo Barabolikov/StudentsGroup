@@ -1,0 +1,30 @@
+@model Student
+@{
+    string initials = $"{Model.LastName.FirstOrDefault()}{Model.FirstName.FirstOrDefault()}";
+}
+<div class="card h-100 @(Model.IsExcellent ? "card-excellent" : "") @(!Model.IsActive ? "card-inactive" : "")">
+    <div class="card-body">
+        <div class="d-flex align-items-center gap-3 mb-3">
+            <span class="avatar">@initials</span>
+            <div>
+                <h5 class="card-title mb-0">@Model.FullName</h5>
+                <small class="text-muted">Група @Model.GroupName</small>
+            </div>
+        </div>
+        <ul class="list-unstyled small mb-2">
+            <li>📅 @Model.BirthDate.ToString("dd.MM.yyyy") (@Model.Age р.)</li>
+            <li>✉️ <a href="mailto:@Model.Email">@Model.Email</a></li>
+            <li>📞 @(Model.Phone ?? "—")</li>
+            <li>💰 Стипендія: @Model.Scholarship.ToString("N2") грн</li>
+        </ul>
+        <span class="badge bg-primary">Бал @Model.AverageGrade.ToString("F1")</span>
+        @if (Model.IsExcellent)
+        {
+            <span class="badge bg-success">Відмінник</span>
+        }
+        @if (!Model.IsActive)
+        {
+            <span class="badge bg-secondary">Відраховано</span>
+        }
+    </div>
+</div>

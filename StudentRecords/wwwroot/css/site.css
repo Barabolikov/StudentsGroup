@@ -12,20 +12,99 @@ html {
   box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
 }
 
-html {
-  position: relative;
-  min-height: 100%;
-}
+/* ---------- Власні стилі сайту «Облік студентів групи» ---------- */
 
 body {
-  margin-bottom: 60px;
+  background: #f5f7fb;
 }
 
-.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
-  color: var(--bs-secondary-color);
-  text-align: end;
+main h1, main .h3 {
+  color: #0b4fa8;
 }
 
-.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
-  text-align: start;
+/* Активний пункт меню */
+.navbar-dark .nav-link.active {
+  color: #ffc107 !important;
+  font-weight: 600;
+}
+
+/* Смуга-заголовок (секція Header) */
+.page-band {
+  background: linear-gradient(90deg, #0d6efd, #6f42c1);
+  color: #fff;
+  padding: 1.25rem 0;
+  margin-bottom: 1.5rem;
+}
+
+.page-band .lead {
+  margin: 0;
+  opacity: .9;
+}
+
+/* «Герой» головної сторінки */
+.hero {
+  background: linear-gradient(135deg, #0d6efd 0%, #6f42c1 100%);
+  color: #fff;
+  border-radius: 1rem;
+  padding: 3rem 2rem;
+}
+
+.hero h1 {
+  color: #fff;
+}
+
+/* Картки з тінню */
+.card {
+  border: 0;
+  box-shadow: 0 .25rem .75rem rgba(0, 0, 0, .08);
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 .5rem 1.25rem rgba(0, 0, 0, .12);
+}
+
+.card-excellent {
+  border-top: 4px solid #198754;
+}
+
+.card-inactive {
+  opacity: .7;
+}
+
+.avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #e7f1ff;
+  color: #0b4fa8;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* Таблиці */
+.table {
+  background: #fff;
+}
+
+.table td, .table th {
+  vertical-align: middle;
+}
+
+.site-footer {
+  background: #fff;
+}
+
+@media (max-width: 576px) {
+  .hero {
+    padding: 2rem 1.25rem;
+  }
+
+  .table {
+    font-size: .875rem;
+  }
 }

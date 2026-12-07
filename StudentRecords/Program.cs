@@ -1,3 +1,7 @@
+// Підключаємо простір імен для роботи з культурами (формат чисел і дат)
+using System.Globalization;
+// Підключаємо простір імен для налаштування локалізації запитів (RequestCulture)
+using Microsoft.AspNetCore.Localization;
 // Підключаємо простори імен для налаштування кодування тексту в HTML (щоб кирилиця не перетворювалась на &#x...;)
 using System.Text.Encodings.Web;
 using System.Text.Unicode;
@@ -15,6 +19,12 @@ builder.Services.AddRazorPages();
 builder.Services.Configure<WebEncoderOptions>(options =>
     options.TextEncoderSettings = new TextEncoderSettings(UnicodeRanges.All));
 
+// Культура застосунку: українська (дати dd.MM.yyyy, пробіл між розрядами), але з десятковою КРАПКОЮ,
+// щоб числа однаково розуміли браузер (input type=number, jQuery Validation) і сервер (прив'язка моделі)
+var appCulture = (CultureInfo)CultureInfo.GetCultureInfo("uk-UA").Clone();
+// Замінюємо десяткову кому на крапку для чисел і грошових сум
+appCulture.NumberFormat.NumberDecimalSeparator = appCulture.NumberFormat.CurrencyDecimalSeparator = ".";
+
 // Будуємо застосунок: після цього рядка набір сервісів зафіксовано, далі налаштовується конвеєр обробки запитів (middleware)
 var app = builder.Build();
 
@@ -31,6 +41,17 @@ app.Use(async (context, next) =>
     app.Logger.LogInformation("{Method} {Path}{Query} -> {Status} ({Ms} мс)",
         context.Request.Method, context.Request.Path, context.Request.QueryString,
         context.Response.StatusCode, sw.ElapsedMilliseconds);
+});
+
+// Встановлюємо культуру для кожного запиту (впливає на ToString("N2"), прив'язку чисел і дат)
+app.UseRequestLocalization(new RequestLocalizationOptions
+{
+    // Культура за замовчуванням — налаштована вище українська
+    DefaultRequestCulture = new RequestCulture(appCulture),
+    // Підтримувані культури форматування (числа, дати)
+    SupportedCultures = new[] { appCulture },
+    // Підтримувані культури інтерфейсу (ресурси повідомлень)
+    SupportedUICultures = new[] { appCulture }
 });
 
 // Якщо середовище НЕ Development (тобто Production або Staging)

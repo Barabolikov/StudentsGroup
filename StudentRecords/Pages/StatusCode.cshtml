@@ -1,0 +1,15 @@
+@page "/StatusCode/{code:int}"
+@model StudentRecords.Pages.StatusCodeModel
+@{
+    ViewData["Title"] = $"Помилка {Model.Code}";
+}
+<div class="text-center my-5">
+    <div class="display-1 fw-bold text-primary">@Model.Code</div>
+    <h1 class="h3">@Model.Message</h1>
+    @if (!string.IsNullOrEmpty(Model.OriginalPath))
+    {
+        <p class="text-muted">Адреса: <code>@Model.OriginalPath</code></p>
+    }
+    <a asp-page="/Index" class="btn btn-primary mt-2">На головну</a>
+    <a asp-page="/Students/Index" class="btn btn-outline-secondary mt-2">До списку студентів</a>
+</div>

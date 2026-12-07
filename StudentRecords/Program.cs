@@ -13,7 +13,26 @@ var builder = WebApplication.CreateBuilder(args);
 // ---------- Реєстрація сервісів у контейнері залежностей (DI) ----------
 
 // Додаємо сервіси Razor Pages (маршрутизація сторінок, тег-хелпери, прив'язка моделей, антифорджері-токени)
-builder.Services.AddRazorPages();
+builder.Services.AddRazorPages()
+    // Налаштовуємо прив'язку моделей і валідацію
+    .AddMvcOptions(options =>
+    {
+        // Не додавати неявний [Required] для non-nullable рядків: обов'язковість задаємо явно (з українськими повідомленнями)
+        options.SuppressImplicitRequiredAttributeForNonNullableReferenceTypes = true;
+        // Українські тексти помилок прив'язки (наприклад, у числове поле введено літери)
+        var messages = options.ModelBindingMessageProvider;
+        messages.SetValueMustBeANumberAccessor(field => $"Поле «{field}» має бути числом.");
+        messages.SetAttemptedValueIsInvalidAccessor((value, field) => $"Значення «{value}» некоректне для поля «{field}».");
+        messages.SetValueIsInvalidAccessor(value => $"Значення «{value}» некоректне.");
+        messages.SetValueMustNotBeNullAccessor(field => $"Поле «{field}» обов'язкове.");
+        messages.SetMissingBindRequiredValueAccessor(field => $"Не передано значення для поля «{field}».");
+        messages.SetMissingKeyOrValueAccessor(() => "Значення обов'язкове.");
+        messages.SetMissingRequestBodyRequiredValueAccessor(() => "Тіло запиту не може бути порожнім.");
+        messages.SetNonPropertyAttemptedValueIsInvalidAccessor(value => $"Значення «{value}» некоректне.");
+        messages.SetNonPropertyUnknownValueIsInvalidAccessor(() => "Значення некоректне.");
+        messages.SetUnknownValueIsInvalidAccessor(field => $"Некоректне значення поля «{field}».");
+        messages.SetNonPropertyValueMustBeANumberAccessor(() => "Поле має бути числом.");
+    });
 
 // Дозволяємо HTML-кодувальнику залишати всі символи Unicode (зокрема кирилицю) без перетворення на числові посилання
 builder.Services.Configure<WebEncoderOptions>(options =>
@@ -62,6 +81,9 @@ if (!app.Environment.IsDevelopment())
     // Додаємо заголовок Strict-Transport-Security, щоб браузер звертався до сайту лише через HTTPS (за замовчуванням 30 днів)
     app.UseHsts();
 }
+
+// Для відповідей з кодом помилки без тіла (404 тощо) повторно виконуємо конвеєр для сторінки /StatusCode/{код}
+app.UseStatusCodePagesWithReExecute("/StatusCode/{0}");
 
 // Перенаправляємо запити HTTP на HTTPS (код стану 307 Temporary Redirect)
 app.UseHttpsRedirection();

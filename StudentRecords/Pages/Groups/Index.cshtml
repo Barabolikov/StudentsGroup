@@ -14,7 +14,7 @@ else
     <div class="table-responsive">
         <table class="table table-striped table-hover align-middle">
             <thead class="table-light">
-                <tr><th>#</th><th>Шифр</th><th>Спеціальність</th><th class="text-end">Курс</th><th>Куратор</th><th></th></tr>
+                <tr><th>#</th><th>Шифр</th><th>Спеціальність</th><th class="text-end">Курс</th><th>Куратор</th><th class="text-end">Студентів</th><th></th></tr>
             </thead>
             <tbody>
             @foreach (var g in Model.Groups)
@@ -25,6 +25,7 @@ else
                     <td>@g.Specialty</td>
                     <td class="text-end">@g.Course</td>
                     <td>@g.Curator</td>
+                    <td class="text-end">@Model.StudentCounts.GetValueOrDefault(g.Code)</td>
                     <td class="text-end"><a asp-page="Info" asp-route-name="@g.Code" class="btn btn-sm btn-outline-primary">Інформація</a></td>
                 </tr>
             }

@@ -19,6 +19,14 @@
 
     <div class="container flex-grow-1">
         <main role="main" class="pb-4">
+            @* Повідомлення після перенаправлення (Post-Redirect-Get); TempData видаляється після читання *@
+            @if (TempData["Message"] is string message)
+            {
+                <div class="alert alert-success alert-dismissible fade show mt-3" role="alert">
+                    @message
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Закрити"></button>
+                </div>
+            }
             @RenderBody()
         </main>
     </div>

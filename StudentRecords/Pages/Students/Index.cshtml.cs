@@ -1,3 +1,5 @@
+using System.Text;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using StudentRecords.Models;
 
@@ -7,18 +9,59 @@ public class IndexModel : PageModel
 {
     public List<Student> Students { get; private set; } = new();
 
+    // Рядок пошуку з форми GET (?Search=...): SupportsGet дозволяє прив'язку для GET-запитів
+    [BindProperty(SupportsGet = true)]
+    public string? Search { get; set; }
+
     public void OnGet()
     {
-        Students = new List<Student>
+        Students = Filter(StudentStore.GetAll(), Search);
+    }
+
+    // Іменований обробник POST ?handler=Delete: видалення запису і перенаправлення (PRG)
+    public IActionResult OnPostDelete(int id)
+    {
+        TempData["Message"] = StudentStore.Remove(id) ? "Запис видалено." : "Запис не знайдено.";
+        return RedirectToPage();
+    }
+
+    // Іменований обробник GET ?handler=Export: вивантаження списку (з урахуванням пошуку) у CSV
+    public IActionResult OnGetExport()
+    {
+        var list = Filter(StudentStore.GetAll(), Search);
+        var sb = new StringBuilder();
+        sb.AppendLine("Id;Прізвище;Ім'я;Група;Дата народження;Email;Телефон;Середній бал;Стипендія;Навчається");
+        foreach (var s in list)
         {
-            new() { Id = 1, LastName = "Бондаренко", FirstName = "Андрій",    Email = "andrii@college.ua", Phone = "+380501112233", BirthDate = new DateTime(2007, 3, 12),  GroupName = "КН-31",  AverageGrade = 4.6, Scholarship = 2000m },
-            new() { Id = 2, LastName = "Шевченко",   FirstName = "Олена",     Email = "olena@college.ua",  Phone = "+380672223344", BirthDate = new DateTime(2006, 11, 5),  GroupName = "КН-31",  AverageGrade = 4.9, Scholarship = 2500m },
-            new() { Id = 3, LastName = "Коваленко",  FirstName = "Максим",    Email = "maksym@college.ua", Phone = "+380933334455", BirthDate = new DateTime(2007, 7, 21),  GroupName = "КН-31",  AverageGrade = 3.8, Scholarship = 0m },
-            new() { Id = 4, LastName = "Мельник",    FirstName = "Ірина",     Email = "iryna@college.ua",  Phone = null,            BirthDate = new DateTime(2007, 1, 30),  GroupName = "КН-32",  AverageGrade = 4.2, Scholarship = 1500m },
-            new() { Id = 5, LastName = "Ткаченко",   FirstName = "Дмитро",    Email = "dmytro@college.ua", Phone = "+380975556677", BirthDate = new DateTime(2006, 9, 17),  GroupName = "КН-32",  AverageGrade = 3.1, Scholarship = 0m, IsActive = false },
-            new() { Id = 6, LastName = "Кравченко",  FirstName = "Софія",     Email = "sofiia@college.ua", Phone = "+380506667788", BirthDate = new DateTime(2007, 5, 8),   GroupName = "ІПЗ-21", AverageGrade = 4.7, Scholarship = 2000m },
-            new() { Id = 7, LastName = "Олійник",    FirstName = "Владислав", Email = "vlad@college.ua",   Phone = "+380637778899", BirthDate = new DateTime(2006, 12, 14), GroupName = "ІПЗ-21", AverageGrade = 4.0, Scholarship = 1500m },
-            new() { Id = 8, LastName = "Савченко",   FirstName = "Марія",     Email = "mariia@college.ua", Phone = "+380688889900", BirthDate = new DateTime(2008, 2, 26),  GroupName = "КІ-11",  AverageGrade = 3.6, Scholarship = 0m }
-        };
+            sb.AppendLine(string.Join(';',
+                s.Id, Csv(s.LastName), Csv(s.FirstName), Csv(s.GroupName), s.BirthDate.ToString("dd.MM.yyyy"),
+                Csv(s.Email), Csv(s.Phone), s.AverageGrade.ToString("F1"), s.Scholarship.ToString("F2"),
+                s.IsActive ? "так" : "ні"));
+        }
+
+        // UTF-8 з BOM, щоб Excel правильно розпізнав кирилицю
+        var bytes = Encoding.UTF8.GetPreamble().Concat(Encoding.UTF8.GetBytes(sb.ToString())).ToArray();
+        return File(bytes, "text/csv; charset=utf-8", $"students_{DateTime.Now:yyyyMMdd_HHmm}.csv");
+    }
+
+    private static List<Student> Filter(List<Student> all, string? search)
+    {
+        if (string.IsNullOrWhiteSpace(search)) return all;
+        var q = search.Trim();
+        return all.Where(s =>
+                s.LastName.Contains(q, StringComparison.CurrentCultureIgnoreCase) ||
+                s.FirstName.Contains(q, StringComparison.CurrentCultureIgnoreCase) ||
+                s.Email.Contains(q, StringComparison.CurrentCultureIgnoreCase) ||
+                s.GroupName.Contains(q, StringComparison.CurrentCultureIgnoreCase))
+            .ToList();
+    }
+
+    // Екранування значення для CSV: лапки подвоюються, поле з «;», лапками або переносом береться в лапки
+    private static string Csv(string? value)
+    {
+        if (string.IsNullOrEmpty(value)) return "";
+        return value.IndexOfAny(new[] { ';', '"', '\n', '\r' }) >= 0
+            ? $"\"{value.Replace("\"", "\"\"")}\""
+            : value;
     }
 }

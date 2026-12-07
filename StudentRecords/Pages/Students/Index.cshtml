@@ -16,15 +16,36 @@
 
 <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
     <h2 class="h4 mb-0">Список студентів (@Model.Students.Count)</h2>
-    <div class="btn-group" role="group" aria-label="Подання списку">
-        <a class="btn btn-outline-secondary @(view == "table" ? "active" : "")" asp-route-view="table">Таблиця</a>
-        <a class="btn btn-outline-secondary @(view == "cards" ? "active" : "")" asp-route-view="cards">Картки</a>
+    <div class="d-flex flex-wrap gap-2">
+        <a asp-page="Create" class="btn btn-primary">➕ Додати</a>
+        <a asp-page-handler="Export" asp-route-search="@Model.Search" class="btn btn-outline-success">⬇ CSV</a>
+        <div class="btn-group" role="group" aria-label="Подання списку">
+            <a class="btn btn-outline-secondary @(view == "table" ? "active" : "")" asp-route-view="table" asp-route-search="@Model.Search">Таблиця</a>
+            <a class="btn btn-outline-secondary @(view == "cards" ? "active" : "")" asp-route-view="cards" asp-route-search="@Model.Search">Картки</a>
+        </div>
     </div>
 </div>
 
+@* Пошук методом GET: параметр потрапляє в URL (?Search=...), тому результат можна додати в закладки *@
+<form method="get" class="row g-2 mb-3" role="search">
+    <input type="hidden" name="view" value="@view" />
+    <div class="col-sm-8 col-md-6">
+        <input asp-for="Search" class="form-control" placeholder="Прізвище, ім'я, email або група" aria-label="Пошук" />
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-outline-primary">🔍 Знайти</button>
+        @if (!string.IsNullOrWhiteSpace(Model.Search))
+        {
+            <a asp-page="Index" asp-route-view="@view" class="btn btn-link">Скинути</a>
+        }
+    </div>
+</form>
+
 @if (Model.Students.Count == 0)
 {
-    <div class="alert alert-info">Записів немає.</div>
+    <div class="alert alert-info">
+        @(string.IsNullOrWhiteSpace(Model.Search) ? "Записів немає." : $"За запитом «{Model.Search}» нічого не знайдено.")
+    </div>
 }
 else if (view == "cards")
 {
@@ -48,6 +69,7 @@ else
                     <th>Email</th>
                     <th class="text-end">Бал</th>
                     <th class="text-end">Стипендія, грн</th>
+                    <th class="text-end">Дії</th>
                 </tr>
             </thead>
             <tbody>
@@ -71,6 +93,13 @@ else
                     <td><a href="mailto:@s.Email">@s.Email</a></td>
                     <td class="text-end">@s.AverageGrade.ToString("F1")</td>
                     <td class="text-end">@s.Scholarship.ToString("N2")</td>
+                    <td class="text-end text-nowrap">
+                        <a asp-page="Details" asp-route-id="@s.Id" class="btn btn-sm btn-outline-primary">Деталі</a>
+                        <form method="post" asp-page-handler="Delete" asp-route-id="@s.Id" class="d-inline"
+                              data-confirm="Видалити запис «@s.FullName»?" onsubmit="return confirm(this.dataset.confirm);">
+                            <button type="submit" class="btn btn-sm btn-outline-danger">Видалити</button>
+                        </form>
+                    </td>
                 </tr>
             }
             </tbody>
@@ -82,6 +111,7 @@ else
                     </td>
                     <td class="text-end">@Model.Students.Average(s => s.AverageGrade).ToString("F2")</td>
                     <td class="text-end">@Model.Students.Sum(s => s.Scholarship).ToString("N2")</td>
+                    <td></td>
                 </tr>
             </tfoot>
         </table>

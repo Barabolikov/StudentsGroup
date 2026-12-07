@@ -1,0 +1,9 @@
+@page "{year:int:range(2000,2030)}"
+@model StudentRecords.Pages.Students.YearModel
+@{
+    ViewData["Title"] = $"Набір {Model.Year} року";
+}
+<h1>@ViewData["Title"]</h1>
+<p>Навчальний рік: <strong>@Model.Year/@(Model.Year + 1)</strong>.</p>
+<p class="text-muted">Сторінка демонструє обмеження маршруту <code>{year:int:range(2000,2030)}</code>:
+   значення поза діапазоном або не число дають код 404.</p>

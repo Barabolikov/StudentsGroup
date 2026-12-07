@@ -1,0 +1,65 @@
+// Підключаємо простори імен для налаштування кодування тексту в HTML (щоб кирилиця не перетворювалась на &#x...;)
+using System.Text.Encodings.Web;
+using System.Text.Unicode;
+using Microsoft.Extensions.WebEncoders;
+
+// Створюємо будівельник застосунку: читає appsettings.json, змінні середовища, аргументи командного рядка, налаштовує журналювання і Kestrel
+var builder = WebApplication.CreateBuilder(args);
+
+// ---------- Реєстрація сервісів у контейнері залежностей (DI) ----------
+
+// Додаємо сервіси Razor Pages (маршрутизація сторінок, тег-хелпери, прив'язка моделей, антифорджері-токени)
+builder.Services.AddRazorPages();
+
+// Дозволяємо HTML-кодувальнику залишати всі символи Unicode (зокрема кирилицю) без перетворення на числові посилання
+builder.Services.Configure<WebEncoderOptions>(options =>
+    options.TextEncoderSettings = new TextEncoderSettings(UnicodeRanges.All));
+
+// Будуємо застосунок: після цього рядка набір сервісів зафіксовано, далі налаштовується конвеєр обробки запитів (middleware)
+var app = builder.Build();
+
+// ---------- Конвеєр обробки HTTP-запитів (порядок має значення) ----------
+
+// Власний middleware: вимірює час обробки запиту і записує в журнал метод, шлях, код стану та тривалість
+app.Use(async (context, next) =>
+{
+    // Запускаємо секундомір перед передаванням запиту далі по конвеєру
+    var sw = System.Diagnostics.Stopwatch.StartNew();
+    // Передаємо керування наступному компоненту конвеєра і чекаємо, поки відповідь буде сформована
+    await next(context);
+    // Після повернення керування записуємо в журнал результат обробки
+    app.Logger.LogInformation("{Method} {Path}{Query} -> {Status} ({Ms} мс)",
+        context.Request.Method, context.Request.Path, context.Request.QueryString,
+        context.Response.StatusCode, sw.ElapsedMilliseconds);
+});
+
+// Якщо середовище НЕ Development (тобто Production або Staging)
+if (!app.Environment.IsDevelopment())
+{
+    // Перехоплюємо необроблені винятки і показуємо дружню сторінку /Error замість деталей помилки
+    app.UseExceptionHandler("/Error");
+    // Додаємо заголовок Strict-Transport-Security, щоб браузер звертався до сайту лише через HTTPS (за замовчуванням 30 днів)
+    app.UseHsts();
+}
+
+// Перенаправляємо запити HTTP на HTTPS (код стану 307 Temporary Redirect)
+app.UseHttpsRedirection();
+
+// Визначаємо, якій кінцевій точці (сторінці Razor або MapGet) відповідає запит
+app.UseRouting();
+
+// Перевіряємо права доступу до кінцевої точки (у проєкті поки без автентифікації)
+app.UseAuthorization();
+
+// Віддаємо статичні файли з wwwroot (CSS, JS, зображення) з оптимізацією: стиснення, ETag, кешування
+app.MapStaticAssets();
+
+// Мінімальна кінцева точка без сторінки: GET /ping повертає текст з поточним часом сервера
+app.MapGet("/ping", () => $"pong {DateTime.Now:HH:mm:ss}");
+
+// Реєструємо всі сторінки Razor з папки Pages як кінцеві точки і прив'язуємо до них оптимізовані статичні ресурси
+app.MapRazorPages()
+   .WithStaticAssets();
+
+// Запускаємо веб-сервер Kestrel і починаємо приймати запити (виклик блокує потік до зупинки застосунку)
+app.Run();

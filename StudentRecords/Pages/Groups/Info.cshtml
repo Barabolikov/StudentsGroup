@@ -1,0 +1,16 @@
+@page "{name?}"
+@model StudentRecords.Pages.Groups.InfoModel
+@{
+    ViewData["Title"] = "Група";
+}
+@if (Model.Name is null)
+{
+    <h1>Інформація про групу</h1>
+    <p>Вкажіть шифр групи в адресі, наприклад: <a href="/Groups/Info/КН-31">/Groups/Info/КН-31</a>
+       або <a href="/Groups/Info/ІПЗ-21">/Groups/Info/ІПЗ-21</a>.</p>
+}
+else
+{
+    <h1>Інформація про: @Model.Name</h1>
+    <p>Тут буде список студентів групи <strong>@Model.Name</strong>.</p>
+}

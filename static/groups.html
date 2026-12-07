@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Групи</title>
+    <link rel="stylesheet" href="site.css" />
+</head>
+<body>
+<header>
+    <nav class="menu">
+        <span class="brand">Облік студентів</span>
+        <a href="index.html">Головна</a>
+        <a href="students.html">Студенти</a>
+        <a href="groups.html" class="active">Групи</a>
+        <a href="about.html">Про нас</a>
+    </nav>
+</header>
+<main>
+    <h1>Академічні групи</h1>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr><th>№</th><th>Шифр</th><th>Спеціальність</th><th class="num">Курс</th><th>Куратор</th><th class="num">Студентів</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>1</td><td>КН-31</td><td>Комп'ютерні науки</td><td class="num">3</td><td>Петренко О. В.</td><td class="num">24</td></tr>
+                <tr><td>2</td><td>КН-32</td><td>Комп'ютерні науки</td><td class="num">3</td><td>Іваненко Н. С.</td><td class="num">22</td></tr>
+                <tr><td>3</td><td>ІПЗ-21</td><td>Інженерія програмного забезпечення</td><td class="num">2</td><td>Сидоренко М. П.</td><td class="num">25</td></tr>
+                <tr><td>4</td><td>КІ-11</td><td>Комп'ютерна інженерія</td><td class="num">1</td><td>Гончаренко Т. А.</td><td class="num">28</td></tr>
+                <tr><td>5</td><td>КБ-41</td><td>Кібербезпека</td><td class="num">4</td><td>Литвиненко В. І.</td><td class="num">19</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <section>
+        <h2>Додати групу</h2>
+        <form method="post" action="https://httpbin.org/post">
+            <label for="code">Шифр групи *</label>
+            <input id="code" name="Code" required pattern="[А-ЯІЇЄҐ]{2,4}-\d{2}"
+                   title="Літери кирилицею, дефіс і дві цифри, наприклад КН-31" placeholder="КН-31" />
+
+            <label for="spec">Спеціальність *</label>
+            <input id="spec" name="Specialty" required maxlength="100" />
+
+            <label for="course">Курс *</label>
+            <input id="course" name="Course" type="number" required min="1" max="4" />
+
+            <label for="curator">Куратор</label>
+            <input id="curator" name="Curator" maxlength="100" />
+
+            <button type="submit">Зберегти</button>
+        </form>
+    </section>
+</main>
+<footer>&copy; 2026 Облік студентів групи</footer>
+</body>
+</html>

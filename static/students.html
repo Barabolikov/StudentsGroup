@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Студенти групи</title>
+    <link rel="stylesheet" href="site.css" />
+</head>
+<body>
+<header>
+    <nav class="menu">
+        <span class="brand">Облік студентів</span>
+        <a href="index.html">Головна</a>
+        <a href="students.html" class="active">Студенти</a>
+        <a href="groups.html">Групи</a>
+        <a href="about.html">Про нас</a>
+    </nav>
+</header>
+<main>
+    <h1>Студенти групи КН-31</h1>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr><th>№</th><th>Прізвище</th><th>Ім'я</th><th>Дата народження</th><th>Email</th><th>Телефон</th><th class="num">Середній бал</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>1</td><td>Бондаренко</td><td>Андрій</td><td>12.03.2007</td><td>andrii@college.ua</td><td>+380501112233</td><td class="num">4.6</td></tr>
+                <tr><td>2</td><td>Шевченко</td><td>Олена</td><td>05.11.2006</td><td>olena@college.ua</td><td>+380672223344</td><td class="num">4.9</td></tr>
+                <tr><td>3</td><td>Коваленко</td><td>Максим</td><td>21.07.2007</td><td>maksym@college.ua</td><td>+380933334455</td><td class="num">3.8</td></tr>
+                <tr><td>4</td><td>Мельник</td><td>Ірина</td><td>30.01.2007</td><td>iryna@college.ua</td><td>+380664445566</td><td class="num">4.2</td></tr>
+                <tr><td>5</td><td>Ткаченко</td><td>Дмитро</td><td>17.09.2006</td><td>dmytro@college.ua</td><td>+380975556677</td><td class="num">3.5</td></tr>
+                <tr><td>6</td><td>Кравченко</td><td>Софія</td><td>08.05.2007</td><td>sofiia@college.ua</td><td>+380506667788</td><td class="num">4.7</td></tr>
+                <tr><td>7</td><td>Олійник</td><td>Владислав</td><td>14.12.2006</td><td>vlad@college.ua</td><td>+380637778899</td><td class="num">4.0</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <section>
+        <h2>Додати студента</h2>
+        <!-- Для перевірки GET змініть method="post" на method="get" і action на https://httpbin.org/get -->
+        <form method="post" action="https://httpbin.org/post">
+            <label for="ln">Прізвище *</label>
+            <input id="ln" name="LastName" required minlength="2" maxlength="50" />
+
+            <label for="fn">Ім'я *</label>
+            <input id="fn" name="FirstName" required minlength="2" maxlength="50" />
+
+            <label for="bd">Дата народження *</label>
+            <input id="bd" name="BirthDate" type="date" required min="1960-01-01" max="2011-12-31" />
+
+            <label for="em">Email *</label>
+            <input id="em" name="Email" type="email" required maxlength="100" />
+
+            <label for="ph">Телефон</label>
+            <input id="ph" name="Phone" type="tel" pattern="\+380\d{9}"
+                   title="Формат: +380XXXXXXXXX (12 цифр після знака +)" placeholder="+380XXXXXXXXX" />
+            <span class="hint">Формат: +380XXXXXXXXX</span>
+
+            <label for="ag">Середній бал</label>
+            <input id="ag" name="AverageGrade" type="number" min="1" max="5" step="0.1" />
+
+            <label for="gr">Група *</label>
+            <select id="gr" name="GroupId" required>
+                <option value="">— оберіть групу —</option>
+                <option value="1">КН-31</option>
+                <option value="2">КН-32</option>
+                <option value="3">ІПЗ-21</option>
+            </select>
+
+            <button type="submit">Зберегти</button>
+        </form>
+    </section>
+</main>
+<footer>&copy; 2026 Облік студентів групи</footer>
+</body>
+</html>

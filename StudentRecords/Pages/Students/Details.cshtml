@@ -40,6 +40,7 @@
     </div>
     <div class="card-footer bg-transparent d-flex flex-wrap gap-2">
         <a asp-page="Index" class="btn btn-secondary">До списку</a>
+        <a asp-page="Edit" asp-route-id="@s.Id" class="btn btn-primary">Редагувати</a>
         <form method="post" asp-page-handler="ToggleActive" asp-route-id="@s.Id" class="d-inline">
             <button type="submit" class="btn @(s.IsActive ? "btn-outline-warning" : "btn-outline-success")">
                 @(s.IsActive ? "Відрахувати" : "Поновити")

@@ -44,6 +44,45 @@ public static class StudentStore
         }
     }
 
+    // Оновлює всі редаговані поля наявного запису; false — запис не знайдено
+    public static bool Update(Student student)
+    {
+        lock (Sync)
+        {
+            var s = Students.FirstOrDefault(x => x.Id == student.Id);
+            if (s == null) return false;
+            s.LastName = student.LastName;
+            s.FirstName = student.FirstName;
+            s.Email = student.Email;
+            s.Phone = student.Phone;
+            s.BirthDate = student.BirthDate;
+            s.GroupName = student.GroupName;
+            s.AverageGrade = student.AverageGrade;
+            s.Scholarship = student.Scholarship;
+            s.IsActive = student.IsActive;
+            return true;
+        }
+    }
+
+    // Перевірка унікальності email (без урахування регістру); exceptId — запис, який редагується
+    public static bool EmailExists(string? email, int exceptId = 0)
+    {
+        if (string.IsNullOrWhiteSpace(email)) return false;
+        lock (Sync)
+            return Students.Any(s => s.Id != exceptId &&
+                                     s.Email.Equals(email.Trim(), StringComparison.OrdinalIgnoreCase));
+    }
+
+    // Перевірка, чи немає вже студента з тими самими прізвищем, ім'ям і датою народження
+    public static bool PersonExists(string? lastName, string? firstName, DateTime birthDate, int exceptId = 0)
+    {
+        lock (Sync)
+            return Students.Any(s => s.Id != exceptId &&
+                                     string.Equals(s.LastName, lastName?.Trim(), StringComparison.CurrentCultureIgnoreCase) &&
+                                     string.Equals(s.FirstName, firstName?.Trim(), StringComparison.CurrentCultureIgnoreCase) &&
+                                     s.BirthDate.Date == birthDate.Date);
+    }
+
     // Змінює стан «навчається / відраховано»; повертає новий стан або null, якщо запис не знайдено
     public static bool? ToggleActive(int id)
     {

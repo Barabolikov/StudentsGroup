@@ -95,6 +95,7 @@ else
                     <td class="text-end">@s.Scholarship.ToString("N2")</td>
                     <td class="text-end text-nowrap">
                         <a asp-page="Details" asp-route-id="@s.Id" class="btn btn-sm btn-outline-primary">Деталі</a>
+                        <a asp-page="Edit" asp-route-id="@s.Id" class="btn btn-sm btn-outline-secondary">Змінити</a>
                         <form method="post" asp-page-handler="Delete" asp-route-id="@s.Id" class="d-inline"
                               data-confirm="Видалити запис «@s.FullName»?" onsubmit="return confirm(this.dataset.confirm);">
                             <button type="submit" class="btn btn-sm btn-outline-danger">Видалити</button>

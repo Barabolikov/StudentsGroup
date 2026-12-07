@@ -24,7 +24,8 @@ builder.Services.AddRazorPages()
         messages.SetValueMustBeANumberAccessor(field => $"Поле «{field}» має бути числом.");
         messages.SetAttemptedValueIsInvalidAccessor((value, field) => $"Значення «{value}» некоректне для поля «{field}».");
         messages.SetValueIsInvalidAccessor(value => $"Значення «{value}» некоректне.");
-        messages.SetValueMustNotBeNullAccessor(field => $"Поле «{field}» обов'язкове.");
+        // Порожнє значення для non-nullable типу (int, double, DateTime): аргумент — введене значення, а не назва поля
+        messages.SetValueMustNotBeNullAccessor(_ => "Заповніть це поле.");
         messages.SetMissingBindRequiredValueAccessor(field => $"Не передано значення для поля «{field}».");
         messages.SetMissingKeyOrValueAccessor(() => "Значення обов'язкове.");
         messages.SetMissingRequestBodyRequiredValueAccessor(() => "Тіло запиту не може бути порожнім.");

@@ -13,7 +13,7 @@
 | Шлях | Призначення |
 |------|-------------|
 | `static/` | День 1: статичні HTML-сторінки та `site.css` |
-| `reports/` | Матеріали до звітів за днями (таблиці, відповіді на питання) |
+| `reports/` | Матеріали до звітів за днями: `День1.md` … `День5.md` (таблиці, результати перевірок, відповіді на питання), `img/` — знімки екрана |
 | `doc/` | Інструкції до практичних занять |
 | `StudentsGroup.slnx` | Рішення Visual Studio |
 | `StudentRecords/` | Проєкт ASP.NET Core Web App (Razor Pages), .NET 10 |
@@ -46,3 +46,13 @@ dotnet run --launch-profile https
 | Тест обробки винятків | `/Test/Crash` | `Pages/Test/Crash.cshtml` |
 | Сторінка помилки | `/Error` | `Pages/Error.cshtml` |
 | Перевірка доступності | `/ping` | `Program.cs` (`app.MapGet`) |
+
+## Що реалізовано (дні 1–5, рівень «Відмінно»)
+
+| День | Тема | Основне |
+|------|------|---------|
+| 1 | HTTP, HTML5, CSS | Аналіз запитів, статичні сторінки з таблицею і формою, адаптивність, `pattern`, Git |
+| 2 | Проєкт Razor Pages | Сторінки About/Contacts, маршрут `{name?}`, обмеження `{year:int:range(2000,2030)}`, middleware журналу запитів, `/ping`, Development vs Production |
+| 3 | Razor + Bootstrap 5 | Модель `Student`, макет з `_Menu` (активний пункт), секція `Header`, таблиця/картки, умовне виділення, підсумки LINQ, головна з банером |
+| 4 | PageModel, OnGet/OnPost | Сховище в пам'яті, Details (404), Create (PRG + TempData), видалення, `OnPostToggleActive`, пошук GET, експорт CSV, сторінка 404 |
+| 5 | Валідація | Data Annotations українською, клієнтська валідація, унікальність, `IValidatableObject`, власні атрибути `NotInFuture` (з `IClientModelValidator`) і `AgeRange`, Edit + `_Form` |

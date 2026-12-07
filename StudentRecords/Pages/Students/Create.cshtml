@@ -4,57 +4,17 @@
     ViewData["Title"] = "Новий студент";
 }
 <h1 class="h3 my-3">Новий студент</h1>
-<form method="post" class="col-lg-6">
-    <div class="row">
-        <div class="col-sm-6 mb-3">
-            <label asp-for="Student.LastName" class="form-label">Прізвище</label>
-            <input asp-for="Student.LastName" class="form-control" />
-            <span asp-validation-for="Student.LastName" class="text-danger small"></span>
-        </div>
-        <div class="col-sm-6 mb-3">
-            <label asp-for="Student.FirstName" class="form-label">Ім'я</label>
-            <input asp-for="Student.FirstName" class="form-control" />
-            <span asp-validation-for="Student.FirstName" class="text-danger small"></span>
-        </div>
+<div class="row">
+    <div class="col-lg-8 col-xl-7">
+        @* novalidate вимикає вбудовані підказки браузера: помилки показує jQuery Validation українською *@
+        <form method="post" novalidate>
+            <partial name="_Form" model="Model" />
+            <button type="submit" class="btn btn-primary">Зберегти</button>
+            <a asp-page="Index" class="btn btn-outline-secondary">Скасувати</a>
+        </form>
     </div>
-    <div class="row">
-        <div class="col-sm-6 mb-3">
-            <label asp-for="Student.Email" class="form-label">Email</label>
-            <input asp-for="Student.Email" type="email" class="form-control" />
-            <span asp-validation-for="Student.Email" class="text-danger small"></span>
-        </div>
-        <div class="col-sm-6 mb-3">
-            <label asp-for="Student.Phone" class="form-label">Телефон</label>
-            <input asp-for="Student.Phone" type="tel" class="form-control" placeholder="+380XXXXXXXXX" />
-            <span asp-validation-for="Student.Phone" class="text-danger small"></span>
-        </div>
-    </div>
-    <div class="row">
-        <div class="col-sm-6 mb-3">
-            <label asp-for="Student.GroupName" class="form-label">Група</label>
-            <select asp-for="Student.GroupName" asp-items="Model.GroupOptions" class="form-select">
-                <option value="">— оберіть групу —</option>
-            </select>
-            <span asp-validation-for="Student.GroupName" class="text-danger small"></span>
-        </div>
-        <div class="col-sm-6 mb-3">
-            <label asp-for="Student.BirthDate" class="form-label">Дата народження</label>
-            <input asp-for="Student.BirthDate" type="date" class="form-control" />
-            <span asp-validation-for="Student.BirthDate" class="text-danger small"></span>
-        </div>
-    </div>
-    <div class="row">
-        <div class="col-sm-6 mb-3">
-            <label asp-for="Student.AverageGrade" class="form-label">Середній бал</label>
-            <input asp-for="Student.AverageGrade" class="form-control" />
-            <span asp-validation-for="Student.AverageGrade" class="text-danger small"></span>
-        </div>
-        <div class="col-sm-6 mb-3">
-            <label asp-for="Student.Scholarship" class="form-label">Стипендія, грн</label>
-            <input asp-for="Student.Scholarship" class="form-control" />
-            <span asp-validation-for="Student.Scholarship" class="text-danger small"></span>
-        </div>
-    </div>
-    <button type="submit" class="btn btn-primary">Зберегти</button>
-    <a asp-page="Index" class="btn btn-link">Скасувати</a>
-</form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

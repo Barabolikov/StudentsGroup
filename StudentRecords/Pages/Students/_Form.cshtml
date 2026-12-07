@@ -1,0 +1,62 @@
+@model StudentRecords.Pages.Students.StudentFormModel
+@* Спільні поля форми для сторінок Create і Edit. Підписи беруться з атрибутів [Display]. *@
+<div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+<div class="row">
+    <div class="col-sm-6 mb-3">
+        <label asp-for="Student.LastName" class="form-label"></label> <span class="text-danger">*</span>
+        <input asp-for="Student.LastName" class="form-control" autocomplete="family-name" />
+        <span asp-validation-for="Student.LastName" class="text-danger small"></span>
+    </div>
+    <div class="col-sm-6 mb-3">
+        <label asp-for="Student.FirstName" class="form-label"></label> <span class="text-danger">*</span>
+        <input asp-for="Student.FirstName" class="form-control" autocomplete="given-name" />
+        <span asp-validation-for="Student.FirstName" class="text-danger small"></span>
+    </div>
+</div>
+<div class="row">
+    <div class="col-sm-6 mb-3">
+        <label asp-for="Student.Email" class="form-label"></label> <span class="text-danger">*</span>
+        <input asp-for="Student.Email" class="form-control" autocomplete="email" />
+        <span asp-validation-for="Student.Email" class="text-danger small"></span>
+    </div>
+    <div class="col-sm-6 mb-3">
+        <label asp-for="Student.Phone" class="form-label"></label>
+        <input asp-for="Student.Phone" class="form-control" placeholder="+380XXXXXXXXX" autocomplete="tel" />
+        <span asp-validation-for="Student.Phone" class="text-danger small"></span>
+    </div>
+</div>
+<div class="row">
+    <div class="col-sm-6 mb-3">
+        <label asp-for="Student.GroupName" class="form-label"></label> <span class="text-danger">*</span>
+        <select asp-for="Student.GroupName" asp-items="Model.GroupOptions" class="form-select">
+            <option value="">— оберіть групу —</option>
+        </select>
+        <span asp-validation-for="Student.GroupName" class="text-danger small"></span>
+    </div>
+    <div class="col-sm-6 mb-3">
+        <label asp-for="Student.BirthDate" class="form-label"></label> <span class="text-danger">*</span>
+        <input asp-for="Student.BirthDate" class="form-control" />
+        <span asp-validation-for="Student.BirthDate" class="text-danger small"></span>
+    </div>
+</div>
+<div class="row">
+    <div class="col-sm-6 mb-3">
+        <label asp-for="Student.AverageGrade" class="form-label"></label> <span class="text-danger">*</span>
+        <input asp-for="Student.AverageGrade" type="number" step="0.1" class="form-control" />
+        <span asp-validation-for="Student.AverageGrade" class="text-danger small"></span>
+    </div>
+    <div class="col-sm-6 mb-3">
+        <label asp-for="Student.Scholarship" class="form-label"></label> <span class="text-danger">*</span>
+        <input asp-for="Student.Scholarship" type="number" step="0.01" class="form-control" />
+        <span asp-validation-for="Student.Scholarship" class="text-danger small"></span>
+    </div>
+</div>
+@if (Model.ShowActiveSwitch)
+{
+    <div class="form-check form-switch mb-3">
+        <input asp-for="Student.IsActive" class="form-check-input" role="switch" />
+        <label asp-for="Student.IsActive" class="form-check-label"></label>
+    </div>
+}
+<p class="small text-muted"><span class="text-danger">*</span> — обов'язкові поля</p>

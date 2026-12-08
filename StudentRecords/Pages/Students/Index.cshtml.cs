@@ -1,40 +1,53 @@
 using System.Text;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.EntityFrameworkCore;
+using StudentRecords.Data;
 using StudentRecords.Models;
 
 namespace StudentRecords.Pages.Students;
 
 public class IndexModel : PageModel
 {
+    private readonly AppDbContext _db;
+
+    // Контекст бази даних передає контейнер залежностей (впровадження через конструктор)
+    public IndexModel(AppDbContext db) => _db = db;
+
     public List<Student> Students { get; private set; } = new();
 
     // Рядок пошуку з форми GET (?Search=...): SupportsGet дозволяє прив'язку для GET-запитів
     [BindProperty(SupportsGet = true)]
     public string? Search { get; set; }
 
-    public void OnGet()
+    public async Task OnGetAsync()
     {
-        Students = Filter(StudentStore.GetAll(), Search);
+        Students = await Query(Search).ToListAsync();
     }
 
     // Іменований обробник POST ?handler=Delete: видалення запису і перенаправлення (PRG)
-    public IActionResult OnPostDelete(int id)
+    public async Task<IActionResult> OnPostDeleteAsync(int id)
     {
-        TempData["Message"] = StudentStore.Remove(id) ? "Запис видалено." : "Запис не знайдено.";
+        var student = await _db.Students.FindAsync(id);
+        if (student != null)
+        {
+            _db.Students.Remove(student);
+            await _db.SaveChangesAsync();
+        }
+        TempData["Message"] = student != null ? "Запис видалено." : "Запис не знайдено.";
         return RedirectToPage();
     }
 
     // Іменований обробник GET ?handler=Export: вивантаження списку (з урахуванням пошуку) у CSV
-    public IActionResult OnGetExport()
+    public async Task<IActionResult> OnGetExportAsync()
     {
-        var list = Filter(StudentStore.GetAll(), Search);
+        var list = await Query(Search).ToListAsync();
         var sb = new StringBuilder();
         sb.AppendLine("Id;Прізвище;Ім'я;Група;Дата народження;Email;Телефон;Середній бал;Стипендія;Навчається");
         foreach (var s in list)
         {
             sb.AppendLine(string.Join(';',
-                s.Id, Csv(s.LastName), Csv(s.FirstName), Csv(s.GroupName), s.BirthDate.ToString("dd.MM.yyyy"),
+                s.Id, Csv(s.LastName), Csv(s.FirstName), Csv(s.Group?.Code), s.BirthDate.ToString("dd.MM.yyyy"),
                 Csv(s.Email), Csv(s.Phone), s.AverageGrade.ToString("F1"), s.Scholarship.ToString("F2"),
                 s.IsActive ? "так" : "ні"));
         }
@@ -44,16 +57,28 @@ public class IndexModel : PageModel
         return File(bytes, "text/csv; charset=utf-8", $"students_{DateTime.Now:yyyyMMdd_HHmm}.csv");
     }
 
-    private static List<Student> Filter(List<Student> all, string? search)
+    // Запит до бази: Include підтягує пов'язану групу одним SQL-запитом (LEFT/INNER JOIN),
+    // фільтр і сортування виконуються на сервері БД (WHERE ... LIKE, ORDER BY).
+    // AsNoTracking — дані лише для читання, контекст не відстежує зміни (швидше).
+    private IQueryable<Student> Query(string? search)
     {
-        if (string.IsNullOrWhiteSpace(search)) return all;
-        var q = search.Trim();
-        return all.Where(s =>
-                s.LastName.Contains(q, StringComparison.CurrentCultureIgnoreCase) ||
-                s.FirstName.Contains(q, StringComparison.CurrentCultureIgnoreCase) ||
-                s.Email.Contains(q, StringComparison.CurrentCultureIgnoreCase) ||
-                s.GroupName.Contains(q, StringComparison.CurrentCultureIgnoreCase))
-            .ToList();
+        var query = _db.Students
+            .AsNoTracking()
+            .Include(s => s.Group)
+            .AsQueryable();
+
+        if (!string.IsNullOrWhiteSpace(search))
+        {
+            var q = search.Trim();
+            // Contains перетворюється на LIKE N'%...%'; порівняння без урахування регістру задає колація бази
+            query = query.Where(s =>
+                s.LastName.Contains(q) ||
+                s.FirstName.Contains(q) ||
+                s.Email.Contains(q) ||
+                s.Group!.Code.Contains(q));
+        }
+
+        return query.OrderBy(s => s.LastName).ThenBy(s => s.FirstName);
     }
 
     // Екранування значення для CSV: лапки подвоюються, поле з «;», лапками або переносом береться в лапки

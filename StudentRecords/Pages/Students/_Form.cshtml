@@ -28,11 +28,11 @@
 </div>
 <div class="row">
     <div class="col-sm-6 mb-3">
-        <label asp-for="Student.GroupName" class="form-label"></label> <span class="text-danger">*</span>
-        <select asp-for="Student.GroupName" asp-items="Model.GroupOptions" class="form-select">
+        <label asp-for="Student.GroupId" class="form-label"></label> <span class="text-danger">*</span>
+        <select asp-for="Student.GroupId" asp-items="Model.GroupOptions" class="form-select">
             <option value="">— оберіть групу —</option>
         </select>
-        <span asp-validation-for="Student.GroupName" class="text-danger small"></span>
+        <span asp-validation-for="Student.GroupId" class="text-danger small"></span>
     </div>
     <div class="col-sm-6 mb-3">
         <label asp-for="Student.BirthDate" class="form-label"></label> <span class="text-danger">*</span>

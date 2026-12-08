@@ -88,7 +88,7 @@ else
                             <span class="badge bg-secondary ms-1">Відраховано</span>
                         }
                     </td>
-                    <td>@s.GroupName</td>
+                    <td>@s.Group?.Code</td>
                     <td>@s.BirthDate.ToString("dd.MM.yyyy")</td>
                     <td><a href="mailto:@s.Email">@s.Email</a></td>
                     <td class="text-end">@s.AverageGrade.ToString("F1")</td>

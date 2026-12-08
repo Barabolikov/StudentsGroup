@@ -1,39 +1,61 @@
 using Microsoft.AspNetCore.Mvc;
-using StudentRecords.Models;
+using Microsoft.EntityFrameworkCore;
+using StudentRecords.Data;
 
 namespace StudentRecords.Pages.Students;
 
 public class EditModel : StudentFormModel
 {
+    public EditModel(AppDbContext db) : base(db)
+    {
+    }
+
     public override bool ShowActiveSwitch => true;
 
-    public IActionResult OnGet(int id)
+    public async Task<IActionResult> OnGetAsync(int id)
     {
-        var s = StudentStore.Find(id);
+        // AsNoTracking: сутність лише показується у формі, зміни зберігаються в OnPost
+        var s = await Db.Students.AsNoTracking().FirstOrDefaultAsync(x => x.Id == id);
         if (s == null) return NotFound();
-        // Копія, щоб незбережені зміни не потрапили в сховище
-        Student = new Student
-        {
-            Id = s.Id, LastName = s.LastName, FirstName = s.FirstName, Email = s.Email, Phone = s.Phone,
-            BirthDate = s.BirthDate, GroupName = s.GroupName, AverageGrade = s.AverageGrade,
-            Scholarship = s.Scholarship, IsActive = s.IsActive
-        };
+        Student = s;
+        await LoadGroupsAsync();
         return Page();
     }
 
-    public IActionResult OnPost(int id)
+    public async Task<IActionResult> OnPostAsync(int id)
     {
-        if (StudentStore.Find(id) == null) return NotFound();
+        var entity = await Db.Students.FindAsync(id);
+        if (entity == null) return NotFound();
         // Ідентифікатор беремо з маршруту, а не з тіла форми
         Student.Id = id;
 
-        if (!ModelState.IsValid) return Page();
+        if (!ModelState.IsValid)
+        {
+            await LoadGroupsAsync();
+            return Page();
+        }
 
         Normalize();
-        ValidateBusinessRules(exceptId: id);
-        if (!ModelState.IsValid) return Page();
+        await ValidateBusinessRulesAsync(exceptId: id);
+        if (!ModelState.IsValid)
+        {
+            await LoadGroupsAsync();
+            return Page();
+        }
 
-        StudentStore.Update(Student);
+        // Переносимо лише редаговані поля у відстежувану сутність (захист від overposting);
+        // SaveChanges згенерує UPDATE тільки для змінених стовпців
+        entity.LastName = Student.LastName;
+        entity.FirstName = Student.FirstName;
+        entity.Email = Student.Email;
+        entity.Phone = Student.Phone;
+        entity.BirthDate = Student.BirthDate;
+        entity.GroupId = Student.GroupId;
+        entity.AverageGrade = Student.AverageGrade;
+        entity.Scholarship = Student.Scholarship;
+        entity.IsActive = Student.IsActive;
+        await Db.SaveChangesAsync();
+
         TempData["Message"] = $"Зміни для {Student.LastName} {Student.FirstName} збережено.";
         return RedirectToPage("Details", new { id });
     }

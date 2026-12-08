@@ -25,10 +25,10 @@
         <dl class="row mb-0">
             <dt class="col-sm-3">Група</dt>
             <dd class="col-sm-9">
-                <a asp-page="/Groups/Info" asp-route-name="@s.GroupName">@s.GroupName</a>
-                @if (Model.Group != null)
+                @if (s.Group != null)
                 {
-                    <span class="text-muted">— @Model.Group.Specialty, @Model.Group.Course курс, куратор @Model.Group.Curator</span>
+                    <a asp-page="/Groups/Info" asp-route-name="@s.Group.Code">@s.Group.Code</a>
+                    <span class="text-muted">— @s.Group.Specialty, @s.Group.Course курс, куратор @s.Group.Curator</span>
                 }
             </dd>
             <dt class="col-sm-3">Email</dt>            <dd class="col-sm-9"><a href="mailto:@s.Email">@s.Email</a></dd>
@@ -36,6 +36,7 @@
             <dt class="col-sm-3">Дата народження</dt>  <dd class="col-sm-9">@s.BirthDate.ToString("dd.MM.yyyy") (@s.Age р.)</dd>
             <dt class="col-sm-3">Середній бал</dt>     <dd class="col-sm-9">@s.AverageGrade.ToString("F1")</dd>
             <dt class="col-sm-3">Стипендія</dt>        <dd class="col-sm-9">@s.Scholarship.ToString("N2") грн</dd>
+            <dt class="col-sm-3">Додано</dt>           <dd class="col-sm-9">@s.CreatedAt.ToString("dd.MM.yyyy HH:mm")</dd>
         </dl>
     </div>
     <div class="card-footer bg-transparent d-flex flex-wrap gap-2">

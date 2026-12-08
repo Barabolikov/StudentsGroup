@@ -7,7 +7,7 @@
 {
     <h1 class="h3 my-3">Інформація про групу</h1>
     <p>Вкажіть шифр групи в адресі, наприклад:
-        @foreach (var code in GroupStore.Codes)
+        @foreach (var code in Model.Codes)
         {
             <a asp-page="Info" asp-route-name="@code" class="me-2">/Groups/Info/@code</a>
         }
@@ -27,15 +27,15 @@ else
             <dt class="col-sm-3">Курс</dt>          <dd class="col-sm-9">@Model.Group.Course</dd>
             <dt class="col-sm-3">Куратор</dt>       <dd class="col-sm-9">@Model.Group.Curator</dd>
         </dl>
-        <h2 class="h5">Студенти групи (@Model.Students.Count)</h2>
-        @if (Model.Students.Count == 0)
+        <h2 class="h5">Студенти групи (@Model.Group.Students.Count)</h2>
+        @if (Model.Group.Students.Count == 0)
         {
             <p class="text-muted">Записів немає.</p>
         }
         else
         {
             <ol>
-                @foreach (var s in Model.Students)
+                @foreach (var s in Model.Group.Students)
                 {
                     <li><a asp-page="/Students/Details" asp-route-id="@s.Id">@s.FullName</a> — бал @s.AverageGrade.ToString("F1")</li>
                 }

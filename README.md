@@ -13,15 +13,20 @@
 | Шлях | Призначення |
 |------|-------------|
 | `static/` | День 1: статичні HTML-сторінки та `site.css` |
-| `reports/` | Матеріали до звітів за днями: `День1.md` … `День5.md` (таблиці, результати перевірок, відповіді на питання), `img/` — знімки екрана |
-| `doc/` | Інструкції до практичних занять |
+| `reports/`, `doc/` | Звіти та інструкції — зберігаються лише локально (у `.gitignore`, у репозиторій не потрапляють) |
 | `StudentsGroup.slnx` | Рішення Visual Studio |
 | `StudentRecords/` | Проєкт ASP.NET Core Web App (Razor Pages), .NET 10 |
+| `StudentRecords/Data/` | `AppDbContext`, тестові дані `SeedData`, ініціалізатор `DbInitializer` (день 6) |
+| `StudentRecords/Migrations/` | Міграції EF Core: `InitialCreate`, `AddStudentCreatedAt` |
 
 ## Запуск
 
+Потрібен SQL Server Express LocalDB (компонент Visual Studio). База `StudentRecordsDb` створюється і заповнюється
+тестовими даними автоматично під час першого запуску (`DbInitializer` → `Database.Migrate()`), або вручну:
+
 ```
 cd StudentRecords
+dotnet ef database update      # або Update-Database у Package Manager Console
 dotnet run --launch-profile https
 ```
 або Ctrl+F5 у Visual Studio. Адреси профілів (`Properties/launchSettings.json`):
@@ -47,7 +52,7 @@ dotnet run --launch-profile https
 | Сторінка помилки | `/Error` | `Pages/Error.cshtml` |
 | Перевірка доступності | `/ping` | `Program.cs` (`app.MapGet`) |
 
-## Що реалізовано (дні 1–5, рівень «Відмінно»)
+## Що реалізовано (дні 1–6, рівень «Відмінно»)
 
 | День | Тема | Основне |
 |------|------|---------|
@@ -56,3 +61,4 @@ dotnet run --launch-profile https
 | 3 | Razor + Bootstrap 5 | Модель `Student`, макет з `_Menu` (активний пункт), секція `Header`, таблиця/картки, умовне виділення, підсумки LINQ, головна з банером |
 | 4 | PageModel, OnGet/OnPost | Сховище в пам'яті, Details (404), Create (PRG + TempData), видалення, `OnPostToggleActive`, пошук GET, експорт CSV, сторінка 404 |
 | 5 | Валідація | Data Annotations українською, клієнтська валідація, унікальність, `IValidatableObject`, власні атрибути `NotInFuture` (з `IClientModelValidator`) і `AgeRange`, Edit + `_Form` |
+| 6 | EF Core | SQL Server LocalDB, `Group` 1→N `Student` (`GroupId`), Fluent API: унікальні індекси `Groups.Code`, `Students.Email`, `DeleteBehavior.Restrict`; `HasData` (5 груп + 10 студентів), міграції `InitialCreate` і `AddStudentCreatedAt`, `DbInitializer`, журнал SQL; усі сторінки студентів і груп працюють з базою |

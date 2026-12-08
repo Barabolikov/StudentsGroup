@@ -6,6 +6,9 @@ using Microsoft.AspNetCore.Localization;
 using System.Text.Encodings.Web;
 using System.Text.Unicode;
 using Microsoft.Extensions.WebEncoders;
+// EF Core: контекст бази даних і провайдер SQL Server
+using Microsoft.EntityFrameworkCore;
+using StudentRecords.Data;
 
 // Створюємо будівельник застосунку: читає appsettings.json, змінні середовища, аргументи командного рядка, налаштовує журналювання і Kestrel
 var builder = WebApplication.CreateBuilder(args);
@@ -39,6 +42,11 @@ builder.Services.AddRazorPages()
 builder.Services.Configure<WebEncoderOptions>(options =>
     options.TextEncoderSettings = new TextEncoderSettings(UnicodeRanges.All));
 
+// Реєструємо контекст бази даних (час життя Scoped — один екземпляр на запит).
+// Рядок підключення читається з appsettings.json → ConnectionStrings:DefaultConnection
+builder.Services.AddDbContext<AppDbContext>(options =>
+    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+
 // Культура застосунку: українська (дати dd.MM.yyyy, пробіл між розрядами), але з десятковою КРАПКОЮ,
 // щоб числа однаково розуміли браузер (input type=number, jQuery Validation) і сервер (прив'язка моделі)
 var appCulture = (CultureInfo)CultureInfo.GetCultureInfo("uk-UA").Clone();
@@ -47,6 +55,14 @@ appCulture.NumberFormat.NumberDecimalSeparator = appCulture.NumberFormat.Currenc
 
 // Будуємо застосунок: після цього рядка набір сервісів зафіксовано, далі налаштовується конвеєр обробки запитів (middleware)
 var app = builder.Build();
+
+// Застосовуємо міграції і заповнюємо порожні таблиці тестовими даними (DbInitializer, рівень 3).
+// Контекст — Scoped-сервіс, тому отримуємо його з окремої області (scope), а не з кореневого контейнера
+using (var scope = app.Services.CreateScope())
+{
+    var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+    DbInitializer.Seed(db, app.Logger);
+}
 
 // ---------- Конвеєр обробки HTTP-запитів (порядок має значення) ----------
 

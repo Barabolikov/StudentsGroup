@@ -1,4 +1,6 @@
 using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
 using StudentRecords.Validation;
 
 namespace StudentRecords.Models;
@@ -41,10 +43,16 @@ public class Student : IValidatableObject
     [AgeRange(15, 60, ErrorMessage = "Вік студента має бути від {1} до {2} років.")]
     public DateTime BirthDate { get; set; }
 
-    // На цьому етапі пов'язана сутність (група) зберігається як рядок; у день 6 — зовнішній ключ GroupId
+    // Зовнішній ключ на таблицю Groups: EF Core розпізнає його за угодою «<навігація>Id».
+    // Тип int (не int?) — зв'язок обов'язковий: студент завжди належить до групи.
     [Display(Name = "Група")]
-    [Required(ErrorMessage = "Оберіть групу.")]
-    public string GroupName { get; set; } = "";
+    [Range(1, int.MaxValue, ErrorMessage = "Оберіть групу.")]
+    public int GroupId { get; set; }
+
+    // Навігаційна властивість: заповнюється лише під час Include або проєкції.
+    // Оголошена як Group? — без Include вона дорівнює null; [ValidateNever] — форма її не надсилає.
+    [ValidateNever]
+    public Group? Group { get; set; }
 
     [Display(Name = "Середній бал")]
     [Required(ErrorMessage = "Поле «{0}» обов'язкове.")]
@@ -56,10 +64,16 @@ public class Student : IValidatableObject
     [Range(typeof(decimal), "0", "10000", ParseLimitsInInvariantCulture = true,
         ErrorMessage = "{0}: значення від {1} до {2}.")]
     [DataType(DataType.Currency)]
+    [Column(TypeName = "decimal(18,2)")]
     public decimal Scholarship { get; set; }
 
     [Display(Name = "Навчається")]
     public bool IsActive { get; set; } = true;
+
+    // Дата і час додавання запису (друга міграція AddStudentCreatedAt).
+    // У форму не виводиться; значення задає сторінка Create, для наявних рядків — DEFAULT GETDATE()
+    [Display(Name = "Додано")]
+    public DateTime CreatedAt { get; set; }
 
     // Обчислювані властивості (не зберігаються, лише для відображення)
     public string FullName => $"{LastName} {FirstName}";

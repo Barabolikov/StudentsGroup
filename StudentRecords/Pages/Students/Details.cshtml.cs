@@ -38,17 +38,4 @@ public class DetailsModel : PageModel
         TempData["Message"] = s.IsActive ? "Студента поновлено." : "Студента відраховано.";
         return RedirectToPage(new { id });
     }
-
-    // Видалення зі сторінки деталей — після нього повертаємося до списку
-    public async Task<IActionResult> OnPostDeleteAsync(int id)
-    {
-        var s = await _db.Students.FindAsync(id);
-        if (s != null)
-        {
-            _db.Students.Remove(s);
-            await _db.SaveChangesAsync();
-        }
-        TempData["Message"] = s != null ? "Запис видалено." : "Запис не знайдено.";
-        return RedirectToPage("Index");
-    }
 }

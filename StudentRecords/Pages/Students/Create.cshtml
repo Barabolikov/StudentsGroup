@@ -3,15 +3,27 @@
 @{
     ViewData["Title"] = "Новий студент";
 }
-<h1 class="h3 my-3">Новий студент</h1>
+<nav aria-label="breadcrumb" class="mt-3">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a asp-page="Index">Студенти</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Додавання</li>
+    </ol>
+</nav>
 <div class="row">
-    <div class="col-lg-8 col-xl-7">
-        @* novalidate вимикає вбудовані підказки браузера: помилки показує jQuery Validation українською *@
-        <form method="post" novalidate>
-            <partial name="_Form" model="Model" />
-            <button type="submit" class="btn btn-primary">Зберегти</button>
-            <a asp-page="Index" class="btn btn-outline-secondary">Скасувати</a>
-        </form>
+    <div class="col-lg-9 col-xl-8">
+        <div class="card shadow-sm">
+            <div class="card-header bg-transparent">
+                <h1 class="h4 mb-0">Новий студент</h1>
+            </div>
+            <div class="card-body">
+                @* novalidate вимикає вбудовані підказки браузера: помилки показує jQuery Validation українською *@
+                <form method="post" novalidate>
+                    <partial name="_Form" model="Model" />
+                    <button type="submit" class="btn btn-success">Додати студента</button>
+                    <a asp-page="Index" class="btn btn-outline-secondary">Скасувати</a>
+                </form>
+            </div>
+        </div>
     </div>
 </div>
 

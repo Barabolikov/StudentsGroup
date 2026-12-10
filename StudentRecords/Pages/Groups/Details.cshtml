@@ -1,0 +1,54 @@
+@page "{id:int}"
+@model StudentRecords.Pages.Groups.DetailsModel
+@{
+    ViewData["Title"] = $"Група {Model.Group.Code}";
+    var g = Model.Group;
+}
+<nav aria-label="breadcrumb" class="mt-3">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a asp-page="Index">Групи</a></li>
+        <li class="breadcrumb-item active" aria-current="page">@g.Code</li>
+    </ol>
+</nav>
+<div class="card shadow-sm mb-3">
+    <div class="card-body">
+        <h1 class="h3">Група @g.Code</h1>
+        <dl class="row mb-0">
+            <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Group.Specialty)</dt> <dd class="col-sm-9">@g.Specialty</dd>
+            <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Group.Course)</dt>    <dd class="col-sm-9">@g.Course</dd>
+            <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Group.Curator)</dt>   <dd class="col-sm-9">@g.Curator</dd>
+        </dl>
+    </div>
+    <div class="card-footer bg-transparent d-flex flex-wrap gap-2">
+        <a asp-page="Index" class="btn btn-secondary">До списку</a>
+        <a asp-page="Edit" asp-route-id="@g.Id" class="btn btn-primary">Редагувати</a>
+        <a asp-page="Delete" asp-route-id="@g.Id" class="btn btn-outline-danger ms-auto">Видалити</a>
+    </div>
+</div>
+
+<h2 class="h5">Студенти групи (@g.Students.Count)</h2>
+@if (g.Students.Count == 0)
+{
+    <div class="alert alert-info">У групі немає студентів — її можна видалити.</div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-sm table-striped table-hover align-middle">
+            <thead class="table-light">
+                <tr><th>ПІБ</th><th>Email</th><th class="text-end">Бал</th><th class="text-end">Стипендія</th></tr>
+            </thead>
+            <tbody>
+            @foreach (var s in g.Students)
+            {
+                <tr class="@(!s.IsActive ? "table-secondary" : "")">
+                    <td><a asp-page="/Students/Details" asp-route-id="@s.Id">@s.FullName</a></td>
+                    <td>@s.Email</td>
+                    <td class="text-end">@Html.DisplayFor(_ => s.AverageGrade)</td>
+                    <td class="text-end text-nowrap">@Html.DisplayFor(_ => s.Scholarship)</td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+}

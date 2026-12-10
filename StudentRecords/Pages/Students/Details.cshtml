@@ -1,7 +1,7 @@
 @page "{id:int}"
 @model StudentRecords.Pages.Students.DetailsModel
 @{
-    ViewData["Title"] = "Деталі";
+    ViewData["Title"] = "Перегляд студента";
     var s = Model.Student;
 }
 <nav aria-label="breadcrumb" class="mt-3">
@@ -27,16 +27,16 @@
             <dd class="col-sm-9">
                 @if (s.Group != null)
                 {
-                    <a asp-page="/Groups/Info" asp-route-name="@s.Group.Code">@s.Group.Code</a>
+                    <a asp-page="/Groups/Details" asp-route-id="@s.Group.Id">@s.Group.Code</a>
                     <span class="text-muted">— @s.Group.Specialty, @s.Group.Course курс, куратор @s.Group.Curator</span>
                 }
             </dd>
             <dt class="col-sm-3">Email</dt>            <dd class="col-sm-9"><a href="mailto:@s.Email">@s.Email</a></dd>
             <dt class="col-sm-3">Телефон</dt>          <dd class="col-sm-9">@(s.Phone ?? "—")</dd>
-            <dt class="col-sm-3">Дата народження</dt>  <dd class="col-sm-9">@s.BirthDate.ToString("dd.MM.yyyy") (@s.Age р.)</dd>
+            <dt class="col-sm-3">Дата народження</dt>  <dd class="col-sm-9">@Html.DisplayFor(m => m.Student.BirthDate) (@s.Age р.)</dd>
             <dt class="col-sm-3">Середній бал</dt>     <dd class="col-sm-9">@s.AverageGrade.ToString("F1")</dd>
-            <dt class="col-sm-3">Стипендія</dt>        <dd class="col-sm-9">@s.Scholarship.ToString("N2") грн</dd>
-            <dt class="col-sm-3">Додано</dt>           <dd class="col-sm-9">@s.CreatedAt.ToString("dd.MM.yyyy HH:mm")</dd>
+            <dt class="col-sm-3">Стипендія</dt>        <dd class="col-sm-9">@Html.DisplayFor(m => m.Student.Scholarship)</dd>
+            <dt class="col-sm-3">Додано</dt>           <dd class="col-sm-9">@Html.DisplayFor(m => m.Student.CreatedAt)</dd>
         </dl>
     </div>
     <div class="card-footer bg-transparent d-flex flex-wrap gap-2">
@@ -47,9 +47,6 @@
                 @(s.IsActive ? "Відрахувати" : "Поновити")
             </button>
         </form>
-        <form method="post" asp-page-handler="Delete" asp-route-id="@s.Id" class="d-inline ms-auto"
-              data-confirm="Видалити запис «@s.FullName»?" onsubmit="return confirm(this.dataset.confirm);">
-            <button type="submit" class="btn btn-outline-danger">Видалити</button>
-        </form>
+        <a asp-page="Delete" asp-route-id="@s.Id" class="btn btn-outline-danger ms-auto">Видалити</a>
     </div>
 </div>

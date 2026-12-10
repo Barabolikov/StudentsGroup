@@ -57,6 +57,7 @@
     <div class="form-check form-switch mb-3">
         <input asp-for="Student.IsActive" class="form-check-input" role="switch" />
         <label asp-for="Student.IsActive" class="form-check-label"></label>
+        <div><span asp-validation-for="Student.IsActive" class="text-danger small"></span></div>
     </div>
 }
 <p class="small text-muted"><span class="text-danger">*</span> — обов'язкові поля</p>

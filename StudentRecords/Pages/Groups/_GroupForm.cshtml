@@ -1,0 +1,34 @@
+@model StudentRecords.Models.Group
+@* Спільні поля форми груп (Create, Edit). Підключається як <partial name="_GroupForm" for="Group" />:
+   атрибут for зберігає префікс імен полів "Group.", тому прив'язка моделі працює без змін. *@
+<div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+<div class="row">
+    <div class="col-md-6 mb-3">
+        <label asp-for="Code" class="form-label"></label> <span class="text-danger">*</span>
+        <input asp-for="Code" class="form-control" placeholder="КН-31" />
+        <span asp-validation-for="Code" class="text-danger small"></span>
+    </div>
+    <div class="col-md-6 mb-3">
+        <label asp-for="Course" class="form-label"></label> <span class="text-danger">*</span>
+        <select asp-for="Course" class="form-select">
+            @for (int c = 1; c <= 4; c++)
+            {
+                <option value="@c">@c курс</option>
+            }
+        </select>
+        <span asp-validation-for="Course" class="text-danger small"></span>
+    </div>
+</div>
+<div class="row">
+    <div class="col-md-6 mb-3">
+        <label asp-for="Specialty" class="form-label"></label> <span class="text-danger">*</span>
+        <input asp-for="Specialty" class="form-control" />
+        <span asp-validation-for="Specialty" class="text-danger small"></span>
+    </div>
+    <div class="col-md-6 mb-3">
+        <label asp-for="Curator" class="form-label"></label> <span class="text-danger">*</span>
+        <input asp-for="Curator" class="form-control" placeholder="Прізвище І. П." />
+        <span asp-validation-for="Curator" class="text-danger small"></span>
+    </div>
+</div>
+<p class="small text-muted"><span class="text-danger">*</span> — обов'язкові поля</p>

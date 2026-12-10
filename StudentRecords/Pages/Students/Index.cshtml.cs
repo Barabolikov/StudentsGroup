@@ -25,19 +25,6 @@ public class IndexModel : PageModel
         Students = await Query(Search).ToListAsync();
     }
 
-    // Іменований обробник POST ?handler=Delete: видалення запису і перенаправлення (PRG)
-    public async Task<IActionResult> OnPostDeleteAsync(int id)
-    {
-        var student = await _db.Students.FindAsync(id);
-        if (student != null)
-        {
-            _db.Students.Remove(student);
-            await _db.SaveChangesAsync();
-        }
-        TempData["Message"] = student != null ? "Запис видалено." : "Запис не знайдено.";
-        return RedirectToPage();
-    }
-
     // Іменований обробник GET ?handler=Export: вивантаження списку (з урахуванням пошуку) у CSV
     public async Task<IActionResult> OnGetExportAsync()
     {

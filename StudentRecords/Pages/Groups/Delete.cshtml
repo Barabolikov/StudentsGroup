@@ -1,0 +1,48 @@
+@page "{id:int}"
+@model StudentRecords.Pages.Groups.DeleteModel
+@{
+    ViewData["Title"] = "Видалення групи";
+    var g = Model.Group;
+    bool canDelete = Model.StudentCount == 0;
+}
+<nav aria-label="breadcrumb" class="mt-3">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a asp-page="Index">Групи</a></li>
+        <li class="breadcrumb-item"><a asp-page="Details" asp-route-id="@g.Id">@g.Code</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Видалення</li>
+    </ol>
+</nav>
+<div class="row">
+    <div class="col-lg-8 col-xl-7">
+        <div class="card border-danger shadow-sm">
+            <div class="card-header bg-danger text-white"><h1 class="h4 mb-0">Видалити групу @g.Code?</h1></div>
+            <div class="card-body">
+                @if (canDelete)
+                {
+                    <div class="alert alert-danger" role="alert">
+                        ⚠ <strong>Цю дію неможливо скасувати.</strong> Групу буде остаточно видалено з довідника.
+                    </div>
+                }
+                else
+                {
+                    <div class="alert alert-warning" role="alert">
+                        У групі <strong>@Model.StudentCount</strong> студент(ів). Групу, до якої прив'язані студенти,
+                        видалити не можна. <a asp-page="Details" asp-route-id="@g.Id" class="alert-link">Переглянути студентів</a>
+                    </div>
+                }
+                <dl class="row mb-0">
+                    <dt class="col-sm-4">@Html.DisplayNameFor(m => m.Group.Code)</dt>      <dd class="col-sm-8 fw-semibold">@g.Code</dd>
+                    <dt class="col-sm-4">@Html.DisplayNameFor(m => m.Group.Specialty)</dt> <dd class="col-sm-8">@g.Specialty</dd>
+                    <dt class="col-sm-4">@Html.DisplayNameFor(m => m.Group.Course)</dt>    <dd class="col-sm-8">@g.Course</dd>
+                    <dt class="col-sm-4">@Html.DisplayNameFor(m => m.Group.Curator)</dt>   <dd class="col-sm-8">@g.Curator</dd>
+                </dl>
+            </div>
+            <div class="card-footer bg-transparent">
+                <form method="post" class="d-flex flex-wrap gap-2">
+                    <button type="submit" class="btn btn-danger" disabled="@(!canDelete)">Так, видалити</button>
+                    <a asp-page="Index" class="btn btn-outline-secondary">Скасувати</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

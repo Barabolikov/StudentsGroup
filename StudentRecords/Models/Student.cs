@@ -39,6 +39,8 @@ public class Student : IValidatableObject
     [Display(Name = "Дата народження")]
     [Required(ErrorMessage = "Поле «{0}» обов'язкове.")]
     [DataType(DataType.Date)]
+    // Формат для відображення (DisplayFor); у полі вводу type="date" браузер показує дату сам
+    [DisplayFormat(DataFormatString = "{0:dd.MM.yyyy}")]
     [NotInFuture(ErrorMessage = "{0} не може бути в майбутньому.")]
     [AgeRange(15, 60, ErrorMessage = "Вік студента має бути від {1} до {2} років.")]
     public DateTime BirthDate { get; set; }
@@ -57,6 +59,7 @@ public class Student : IValidatableObject
     [Display(Name = "Середній бал")]
     [Required(ErrorMessage = "Поле «{0}» обов'язкове.")]
     [Range(1.0, 5.0, ErrorMessage = "{0} має бути від {1} до {2}.")]
+    [DisplayFormat(DataFormatString = "{0:F1}")]
     public double AverageGrade { get; set; }
 
     [Display(Name = "Стипендія, грн")]
@@ -64,6 +67,7 @@ public class Student : IValidatableObject
     [Range(typeof(decimal), "0", "10000", ParseLimitsInInvariantCulture = true,
         ErrorMessage = "{0}: значення від {1} до {2}.")]
     [DataType(DataType.Currency)]
+    [DisplayFormat(DataFormatString = "{0:N2} грн")]
     [Column(TypeName = "decimal(18,2)")]
     public decimal Scholarship { get; set; }
 
@@ -73,7 +77,15 @@ public class Student : IValidatableObject
     // Дата і час додавання запису (друга міграція AddStudentCreatedAt).
     // У форму не виводиться; значення задає сторінка Create, для наявних рядків — DEFAULT GETDATE()
     [Display(Name = "Додано")]
+    [DisplayFormat(DataFormatString = "{0:dd.MM.yyyy HH:mm}")]
     public DateTime CreatedAt { get; set; }
+
+    // Маркер паралельності (оптимістичне блокування, міграція AddRowVersion).
+    // У таблиці — стовпець rowversion: SQL Server змінює його значення під час кожного UPDATE.
+    // EF Core додає RowVersion в умову WHERE команд UPDATE і DELETE; якщо запис уже змінив
+    // інший користувач, не оновиться жоден рядок → DbUpdateConcurrencyException.
+    [Timestamp]
+    public byte[]? RowVersion { get; set; }
 
     // Обчислювані властивості (не зберігаються, лише для відображення)
     public string FullName => $"{LastName} {FirstName}";

@@ -26,28 +26,4 @@ public class IndexModel : PageModel
                 g.Students.Count(s => s.IsActive)))
             .ToListAsync();
     }
-
-    // Спроба видалити групу: демонструє DeleteBehavior.Restrict.
-    // Якщо в групі є студенти, SQL Server відхиляє DELETE через обмеження зовнішнього ключа.
-    public async Task<IActionResult> OnPostDeleteAsync(int id)
-    {
-        var group = await _db.Groups.FindAsync(id);
-        if (group == null)
-        {
-            TempData["Message"] = "Групу не знайдено.";
-            return RedirectToPage();
-        }
-
-        try
-        {
-            _db.Groups.Remove(group);
-            await _db.SaveChangesAsync();
-            TempData["Message"] = $"Групу {group.Code} видалено.";
-        }
-        catch (DbUpdateException)
-        {
-            TempData["Error"] = $"Групу {group.Code} неможливо видалити: у ній є студенти (DeleteBehavior.Restrict).";
-        }
-        return RedirectToPage();
-    }
 }

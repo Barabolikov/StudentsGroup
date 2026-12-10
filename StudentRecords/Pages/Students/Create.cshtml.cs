@@ -8,9 +8,10 @@ public class CreateModel : StudentFormModel
     public CreateModel(AppDbContext db) : base(db)
     {
     }
-
+    // отримання сторінки створення студента (HTTP GET) — заповнення полів за замовчуванням
     public async Task OnGetAsync()
     {
+        // Значення за замовчуванням для дати народження і середнього балу (щоб не залишати порожніми)
         Student.BirthDate = new DateTime(2007, 1, 1);
         Student.AverageGrade = 4.0;
         await LoadGroupsAsync();

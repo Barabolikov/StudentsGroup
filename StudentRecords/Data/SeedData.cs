@@ -2,7 +2,7 @@ using StudentRecords.Models;
 
 namespace StudentRecords.Data;
 
-// Тестові дані: 5 груп і 10 студентів.
+// Тестові дані: 5 груп і 16 студентів.
 // Використовуються двічі: у HasData (міграція) і в DbInitializer (заповнення порожніх таблиць під час запуску).
 // Усі значення фіксовані (жодного DateTime.Now): HasData порівнює дані з попереднім знімком моделі,
 // і змінне значення породжувало б UpdateData у кожній новій міграції.
@@ -31,6 +31,13 @@ public static class SeedData
         new Student { Id = 7,  LastName = "Олійник",    FirstName = "Владислав", Email = "vlad@college.ua",    Phone = "+380637778899", BirthDate = new DateTime(2006, 12, 14), GroupId = 3, AverageGrade = 4.0, Scholarship = 1500m, CreatedAt = Seeded },
         new Student { Id = 8,  LastName = "Савченко",   FirstName = "Марія",     Email = "mariia@college.ua",  Phone = "+380688889900", BirthDate = new DateTime(2008, 2, 26),  GroupId = 4, AverageGrade = 3.6, Scholarship = 0m, CreatedAt = Seeded },
         new Student { Id = 9,  LastName = "Руденко",    FirstName = "Тарас",     Email = "taras@college.ua",   Phone = "+380661234567", BirthDate = new DateTime(2008, 4, 3),   GroupId = 4, AverageGrade = 4.5, Scholarship = 1500m, CreatedAt = Seeded },
-        new Student { Id = 10, LastName = "Лисенко",    FirstName = "Катерина",  Email = "kateryna@college.ua", Phone = "+380991239876", BirthDate = new DateTime(2005, 8, 19), GroupId = 5, AverageGrade = 4.3, Scholarship = 1500m, CreatedAt = Seeded }
+        new Student { Id = 10, LastName = "Лисенко",    FirstName = "Катерина",  Email = "kateryna@college.ua", Phone = "+380991239876", BirthDate = new DateTime(2005, 8, 19), GroupId = 5, AverageGrade = 4.3, Scholarship = 1500m, CreatedAt = Seeded },
+        // День 8: ще 6 записів (усього 16) — щоб перевірити посторінкове виведення (по 5 на сторінку → 4 сторінки)
+        new Student { Id = 11, LastName = "Поліщук",    FirstName = "Богдан",    Email = "bohdan@college.ua",  Phone = "+380502345678", BirthDate = new DateTime(2007, 10, 2),  GroupId = 2, AverageGrade = 3.9, Scholarship = 0m, CreatedAt = Seeded },
+        new Student { Id = 12, LastName = "Гриценко",   FirstName = "Анна",      Email = "anna@college.ua",    Phone = "+380673456789", BirthDate = new DateTime(2006, 6, 15),  GroupId = 3, AverageGrade = 4.8, Scholarship = 2500m, CreatedAt = Seeded },
+        new Student { Id = 13, LastName = "Мороз",      FirstName = "Євген",     Email = "yevhen@college.ua",  Phone = null,            BirthDate = new DateTime(2008, 1, 9),   GroupId = 4, AverageGrade = 3.4, Scholarship = 0m, CreatedAt = Seeded },
+        new Student { Id = 14, LastName = "Павленко",   FirstName = "Юлія",      Email = "yuliia@college.ua",  Phone = "+380934567890", BirthDate = new DateTime(2005, 4, 27),  GroupId = 5, AverageGrade = 4.1, Scholarship = 1500m, CreatedAt = Seeded },
+        new Student { Id = 15, LastName = "Білоус",     FirstName = "Назар",     Email = "nazar@college.ua",   Phone = "+380965678901", BirthDate = new DateTime(2005, 12, 3),  GroupId = 5, AverageGrade = 2.9, Scholarship = 0m, IsActive = false, CreatedAt = Seeded },
+        new Student { Id = 16, LastName = "Кузьменко",  FirstName = "Вікторія",  Email = "viktoriia@college.ua", Phone = "+380506789012", BirthDate = new DateTime(2007, 9, 11), GroupId = 1, AverageGrade = 4.4, Scholarship = 1500m, CreatedAt = Seeded }
     };
 }

@@ -298,6 +298,89 @@ namespace StudentRecords.Migrations
                             LastName = "Лисенко",
                             Phone = "+380991239876",
                             Scholarship = 1500m
+                        },
+                        new
+                        {
+                            Id = 11,
+                            AverageGrade = 3.8999999999999999,
+                            BirthDate = new DateTime(2007, 10, 2, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CreatedAt = new DateTime(2026, 9, 1, 8, 0, 0, 0, DateTimeKind.Unspecified),
+                            Email = "bohdan@college.ua",
+                            FirstName = "Богдан",
+                            GroupId = 2,
+                            IsActive = true,
+                            LastName = "Поліщук",
+                            Phone = "+380502345678",
+                            Scholarship = 0m
+                        },
+                        new
+                        {
+                            Id = 12,
+                            AverageGrade = 4.7999999999999998,
+                            BirthDate = new DateTime(2006, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CreatedAt = new DateTime(2026, 9, 1, 8, 0, 0, 0, DateTimeKind.Unspecified),
+                            Email = "anna@college.ua",
+                            FirstName = "Анна",
+                            GroupId = 3,
+                            IsActive = true,
+                            LastName = "Гриценко",
+                            Phone = "+380673456789",
+                            Scholarship = 2500m
+                        },
+                        new
+                        {
+                            Id = 13,
+                            AverageGrade = 3.3999999999999999,
+                            BirthDate = new DateTime(2008, 1, 9, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CreatedAt = new DateTime(2026, 9, 1, 8, 0, 0, 0, DateTimeKind.Unspecified),
+                            Email = "yevhen@college.ua",
+                            FirstName = "Євген",
+                            GroupId = 4,
+                            IsActive = true,
+                            LastName = "Мороз",
+                            Scholarship = 0m
+                        },
+                        new
+                        {
+                            Id = 14,
+                            AverageGrade = 4.0999999999999996,
+                            BirthDate = new DateTime(2005, 4, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CreatedAt = new DateTime(2026, 9, 1, 8, 0, 0, 0, DateTimeKind.Unspecified),
+                            Email = "yuliia@college.ua",
+                            FirstName = "Юлія",
+                            GroupId = 5,
+                            IsActive = true,
+                            LastName = "Павленко",
+                            Phone = "+380934567890",
+                            Scholarship = 1500m
+                        },
+                        new
+                        {
+                            Id = 15,
+                            AverageGrade = 2.8999999999999999,
+                            BirthDate = new DateTime(2005, 12, 3, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CreatedAt = new DateTime(2026, 9, 1, 8, 0, 0, 0, DateTimeKind.Unspecified),
+                            Email = "nazar@college.ua",
+                            FirstName = "Назар",
+                            GroupId = 5,
+                            IsActive = false,
+                            LastName = "Білоус",
+                            Phone = "+380965678901",
+                            Scholarship = 0m
+                        },
+                        new
+                        {
+                            Id = 16,
+                            AverageGrade = 4.4000000000000004,
+                            BirthDate = new DateTime(2007, 9, 11, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CreatedAt = new DateTime(2026, 9, 1, 8, 0, 0, 0, DateTimeKind.Unspecified),
+                            Email = "viktoriia@college.ua",
+                            FirstName = "Вікторія",
+                            GroupId = 1,
+                            IsActive = true,
+                            LastName = "Кузьменко",
+                            Phone = "+380506789012",
+                            Scholarship = 1500m
                         });
                 });
 
